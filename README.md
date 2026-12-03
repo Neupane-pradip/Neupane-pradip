@@ -122,16 +122,24 @@ A multi-city weather pipeline that collects temperature data for Helsinki, Londo
 
 ### ⚽ FPL Analytics ELT
 
-**Python · DuckDB · SQL · GitHub Actions**
+**Python · DuckDB · SQL · pytest · GitHub Actions**
 
-An ELT pipeline that turns a Fantasy Premier League API snapshot into a DuckDB star schema for player and team analysis.
+A daily ELT pipeline that turns live Fantasy Premier League API data into a DuckDB star schema and builds an append-only price history that survives every rebuild.
 
-**Highlights:**
-- API download with a request timeout and raw JSON storage
-- Player, team, and gameweek data loaded into DuckDB raw tables
-- SQL dimensions and a season-stat fact table
-- Data-quality assertions for keys, required values, references, prices, and minutes
-- Scheduled GitHub Actions workflow
+<p align="center">
+  <a href="https://github.com/Neupane-pradip/fpl-analytics-elt">
+    <img src="assets/fpl-architecture.svg" alt="Animated architecture of the FPL Analytics ELT pipeline: a daily GitHub Actions run restores yesterday's database, extracts the FPL API, loads raw tables, builds a star schema, passes a 7-check quality gate, appends a daily snapshot, and uploads the database for the next run" width="100%"/>
+  </a>
+</p>
+
+**What I implemented:**
+- API extraction with a request timeout and raw JSON storage for traceability
+- DuckDB star schema (player, team, gameweek dimensions and a season-stat fact table) built with SQL
+- A 7-check SQL quality gate (keys, required values, references, value ranges) that stops bad loads and sends a Slack alert
+- Incremental, append-only daily snapshots with idempotent re-runs (composite primary key, transactional replace) to track player price changes
+- Price-change analysis with SQL window functions (`LAG`, `QUALIFY`)
+- Scheduled GitHub Actions run that carries the database between stateless runners as a 90-day artifact
+- 13 pytest tests run in CI on every push, using a fake API response so they need no network
 
 ➡️ [Explore FPL Analytics ELT](https://github.com/Neupane-pradip/fpl-analytics-elt)
 
@@ -162,9 +170,9 @@ A pipeline for Tampere's public transport timetable (GTFS) that versions every d
 | **Transformation** | dbt Core, SQL models, staging, dimensions, fact tables |
 | **Infrastructure** | Docker, Docker Compose |
 | **APIs & Formats** | REST, GraphQL, JSON, CSV, GTFS |
-| **Reliability** | Transactions, retries, logging, duplicate protection, reconciliation, rollback |
+| **Reliability** | Transactions, retries, logging, duplicate protection, idempotent append-only loads, reconciliation, rollback |
 | **Data Quality** | Validation rules, rejection reports, dbt tests, SQL quality checks |
-| **Testing & CI** | unittest, integration testing, GitHub Actions |
+| **Testing & CI** | pytest, unittest, integration testing, GitHub Actions |
 | **Analytics** | Pandas, Streamlit |
 | **Development** | Git, GitHub, environment-based configuration |
 
@@ -196,7 +204,7 @@ I am developing Power BI skills alongside my SQL and data modelling work. My exi
 I'm continuing to deepen my data engineering skills through progressively more realistic projects, with focus on:
 
 - Workflow orchestration and scheduling
-- Incremental and historical data loading patterns
+- Incremental and historical data loading at larger scale (started with daily snapshots in FPL Analytics ELT)
 - Cloud data engineering
 - Monitoring and data observability
 - Databricks, Delta Lake, Unity Catalog, and PySpark fundamentals

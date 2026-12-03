@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 545" role="img" aria-label="FPL Analytics ELT architecture: a daily GitHub Actions run restores yesterday's DuckDB database, extracts the FPL API, loads raw tables, builds a star schema, passes a 7-check quality gate, then appends a daily snapshot to an append-only history table and uploads the database for the next run.">
+  <title>FPL Analytics ELT architecture</title>
+  <style>
+    text { font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif; fill: #101418; }
+    .t { font-weight: 800; font-size: 17px; }
+    .h { font-weight: 700; font-size: 14px; }
+    .s { font-size: 11.5px; fill: #47535e; }
+    .m { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11px; fill: #24303a; }
+    .l { font-size: 11px; font-weight: 700; fill: #47535e; }
+    .bad { fill: #c62828; }
+    .node { fill: #ffffff; stroke: #101418; stroke-width: 1.5; }
+    .band { fill: #e8edf1; }
+    .ln { stroke: #101418; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#101418"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="545" rx="16" fill="#f6f7f8"/>
+  <text class="t" x="25" y="32">FPL Analytics ELT · daily pipeline</text>
+
+  <!-- GitHub Actions band + history loop -->
+  <rect class="band" x="25" y="50" width="1230" height="90" rx="12"/>
+  <text class="h" x="45" y="80">GitHub Actions</text>
+  <text class="s" x="45" y="100">runs daily at 06:00 UTC</text>
+  <text class="s" x="45" y="117">on a fresh runner</text>
+
+  <path id="loop" class="ln" d="M1160,220 V112 H477 V218" stroke-dasharray="6 5" marker-end="url(#a)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1s" repeatCount="indefinite"/>
+  </path>
+  <text class="l" x="818" y="102" text-anchor="middle">history carried to the next run</text>
+  <text class="s" x="487" y="186">restore yesterday's fpl.duckdb</text>
+  <text class="s" x="1150" y="186" text-anchor="end">upload fpl.duckdb (kept 90 days)</text>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5">
+    <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion>
+  </circle>
+
+  <!-- data packets travel under the nodes, visible in the gaps -->
+  <path id="main" d="M90,295 H1160" fill="none"/>
+  <circle r="4.5" fill="#ffd84a" stroke="#101418" stroke-width="1.5">
+    <animateMotion dur="4s" repeatCount="indefinite"><mpath href="#main"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#ffd84a" stroke="#101418" stroke-width="1.5">
+    <animateMotion dur="4s" begin="1.33s" repeatCount="indefinite"><mpath href="#main"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#ffd84a" stroke="#101418" stroke-width="1.5">
+    <animateMotion dur="4s" begin="2.66s" repeatCount="indefinite"><mpath href="#main"/></animateMotion>
+  </circle>
+
+  <!-- main flow arrows -->
+  <line class="ln" x1="155" y1="295" x2="219" y2="295" marker-end="url(#a)"/>
+  <line class="ln" x1="341" y1="295" x2="405" y2="295" marker-end="url(#a)"/>
+  <line class="ln" x1="547" y1="295" x2="611" y2="295" marker-end="url(#a)"/>
+  <line class="ln" x1="803" y1="295" x2="867" y2="295" marker-end="url(#a)"/>
+  <line class="ln" x1="999" y1="295" x2="1063" y2="295" marker-end="url(#a)"/>
+  <text class="l" x="188" y="284" text-anchor="middle">save</text>
+  <text class="l" x="374" y="284" text-anchor="middle">load</text>
+  <text class="l" x="580" y="284" text-anchor="middle">SQL</text>
+  <text class="l" x="836" y="284" text-anchor="middle">check</text>
+  <text class="l" x="1032" y="284" text-anchor="middle">pass</text>
+
+  <!-- 1. Extract -->
+  <rect class="node" x="25" y="220" width="130" height="150" rx="10"/>
+  <text class="h" x="40" y="248">FPL API</text>
+  <text class="m" x="40" y="270">bootstrap-static</text>
+  <text class="s" x="40" y="300">677 players</text>
+  <text class="s" x="40" y="318">20 teams</text>
+  <text class="s" x="40" y="336">38 gameweeks</text>
+
+  <!-- 2. Raw file -->
+  <rect class="node" x="221" y="220" width="120" height="150" rx="10"/>
+  <text class="h" x="236" y="248">Raw JSON</text>
+  <text class="m" x="236" y="270">bootstrap_</text>
+  <text class="m" x="236" y="286">static.json</text>
+  <text class="s" x="236" y="316">untouched copy</text>
+  <text class="s" x="236" y="334">of the response</text>
+
+  <!-- 3. Raw tables -->
+  <rect class="node" x="407" y="220" width="140" height="150" rx="10"/>
+  <text class="h" x="422" y="248">DuckDB raw</text>
+  <text class="m" x="422" y="274">raw_elements</text>
+  <text class="m" x="422" y="292">raw_teams</text>
+  <text class="m" x="422" y="310">raw_events</text>
+  <text class="s" x="422" y="346">rebuilt each run</text>
+
+  <!-- 4. Star schema -->
+  <rect class="node" x="613" y="220" width="190" height="150" rx="10"/>
+  <text class="h" x="628" y="248">Star schema</text>
+  <text class="m" x="628" y="274">dim_player</text>
+  <text class="m" x="628" y="292">dim_team</text>
+  <text class="m" x="628" y="310">dim_gameweek</text>
+  <text class="m" x="628" y="328">fact_player_season_stat</text>
+  <text class="s" x="628" y="352">rebuilt each run</text>
+
+  <!-- 5. Quality gate -->
+  <rect x="864" y="215" width="140" height="160" rx="13" fill="none" stroke="#ffd84a" stroke-width="4">
+    <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <rect class="node" x="869" y="220" width="130" height="150" rx="10"/>
+  <text class="h" x="884" y="248">Quality gate</text>
+  <text class="s" x="884" y="272">7 SQL checks</text>
+  <text class="s" x="884" y="294">unique keys</text>
+  <text class="s" x="884" y="312">not null</text>
+  <text class="s" x="884" y="330">references</text>
+  <text class="s" x="884" y="348">value ranges</text>
+
+  <!-- 6. Snapshot history -->
+  <rect x="1065" y="220" width="190" height="150" rx="10" fill="#ffd84a" stroke="#101418" stroke-width="1.5"/>
+  <text x="1080" y="248" style="font-weight:700;font-size:13px">fact_player_snapshot</text>
+  <text class="s" x="1080" y="267" style="fill:#24303a">append-only history</text>
+  <text class="s" x="1080" y="284" style="fill:#24303a">1 row per player per day</text>
+  <g>
+    <text class="m" x="1080" y="304">day 1</text>
+    <rect x="1122" y="296" width="118" height="9" rx="2" fill="#101418"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.05;0.08;0.92;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <text class="m" x="1080" y="318">day 2</text>
+    <rect x="1122" y="310" width="118" height="9" rx="2" fill="#101418"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.2;0.23;0.92;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <text class="m" x="1080" y="332">day 3</text>
+    <rect x="1122" y="324" width="118" height="9" rx="2" fill="#101418"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.35;0.38;0.92;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <text class="m" x="1080" y="346">day 4</text>
+    <rect x="1122" y="338" width="118" height="9" rx="2" fill="#101418"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.53;0.92;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <text class="m" x="1080" y="360">day 5</text>
+    <rect x="1122" y="352" width="118" height="9" rx="2" fill="#101418"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.65;0.68;0.92;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- failure path -->
+  <line x1="934" y1="370" x2="934" y2="428" stroke="#c62828" stroke-width="1.5" marker-end="url(#r)"/>
+  <text class="l bad" x="942" y="404">fail</text>
+  <rect x="869" y="430" width="130" height="80" rx="10" fill="#fff" stroke="#c62828" stroke-width="1.5"/>
+  <text class="h bad" x="884" y="458">Run stops</text>
+  <text class="s" x="884" y="478">Slack alert sent</text>
+  <text class="s" x="884" y="496">history untouched</text>
+
+  <!-- analytics -->
+  <line class="ln" x1="1160" y1="370" x2="1160" y2="428" marker-end="url(#a)"/>
+  <text class="l" x="1168" y="404">query</text>
+  <rect class="node" x="1065" y="430" width="190" height="80" rx="10"/>
+  <text class="h" x="1080" y="458">Analytics queries</text>
+  <text class="s" x="1080" y="478">price changes · value</text>
+  <text class="s" x="1080" y="496">best by position · xG</text>
+
+  <!-- tests -->
+  <rect class="band" x="25" y="430" width="778" height="80" rx="12"/>
+  <text class="h" x="45" y="460">Tests workflow</text>
+  <text class="s" x="168" y="460">runs on every push</text>
+  <text class="s" x="45" y="486">13 pytest tests run every stage on a fake API response: no network, same result every run</text>
+</svg>
