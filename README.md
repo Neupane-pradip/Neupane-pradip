@@ -64,6 +64,7 @@ A retail data platform that takes raw CSV data through validated ingestion into 
 - dbt staging models, dimensions, fact tables, and reporting models
 - Python tests and dbt data-quality tests
 - GitHub Actions CI with PostgreSQL, migrations, pipeline execution, reconciliation, and dbt build/test
+- Docker Compose setup that starts PostgreSQL with the schema migrations applied, so the whole project runs locally with one command
 
 ➡️ [Explore the Retail Data Platform](https://github.com/Neupane-pradip/retail-data-platform)
 
