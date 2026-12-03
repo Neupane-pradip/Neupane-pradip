@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Tampere transport: every 5 minutes the pipeline fetches departures from the Digitransit API with retries, saves a raw JSON snapshot, validates and transforms it, loads PostgreSQL without duplicates, and SQL checks quality and delays. Each run&#x27;s stage is tracked in pipeline_runs.">
+  <title>Tampere Public Transport Data Platform</title>
+  <style>
+    text { font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif; fill: #101418; }
+    .t { font-weight: 800; font-size: 19px; }
+    .h { font-weight: 800; font-size: 17px; }
+    .s { font-size: 13.5px; fill: #3d4852; }
+    .l { font-size: 12px; font-weight: 700; fill: #47535e; }
+    .c { font-size: 13px; font-weight: 700; }
+    .bad { fill: #c62828; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101418"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+  </defs>
+  <rect width="1280" height="420" rx="16" fill="#f6f7f8"/>
+  <text class="t" x="25" y="34">Tampere Public Transport Data Platform</text>
+  <rect x="25" y="52" width="1230" height="64" rx="12" fill="#e8edf1"/>
+  <text class="h" x="45" y="90" text-anchor="start">Every 5 min · each stage tracked</text>
+  <rect x="349" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="349" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="1;0;0" keyTimes="0;0.2;1" dur="5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="424.0" y="89" text-anchor="middle">collect</text>
+  <line x1="502" y1="84" x2="529" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="533" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="533" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.2;0.4;1" dur="5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="608.0" y="89" text-anchor="middle">save</text>
+  <line x1="686" y1="84" x2="713" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="717" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="717" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.4;0.6;1" dur="5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="792.0" y="89" text-anchor="middle">validate</text>
+  <line x1="870" y1="84" x2="897" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="901" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="901" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.6;0.8;1" dur="5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="976.0" y="89" text-anchor="middle">load</text>
+  <line x1="1054" y1="84" x2="1081" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="1085" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="1085" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;0.8;1" dur="5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="1160.0" y="89" text-anchor="middle">done</text>
+  <path id="flow" d="M110,226 H1170" fill="none"/>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="0.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="1.5s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="3.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <line x1="225" y1="226" x2="280" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="253.5" y="216" text-anchor="middle">fetch</text>
+  <line x1="482" y1="226" x2="537" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="739" y1="226" x2="794" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="996" y1="226" x2="1051" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="1024.5" y="216" text-anchor="middle">query</text>
+  <rect x="25" y="170" width="200" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="125.0" y="216" text-anchor="middle">Digitransit API</text>
+  <text class="s" x="125.0" y="242" text-anchor="middle">live departures</text>
+  <text class="s" x="125.0" y="261" text-anchor="middle">(GraphQL)</text>
+  <rect x="282" y="170" width="200" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="382.0" y="216" text-anchor="middle">Raw snapshot</text>
+  <text class="s" x="382.0" y="242" text-anchor="middle">timestamped</text>
+  <text class="s" x="382.0" y="261" text-anchor="middle">JSON file</text>
+  <rect x="534" y="165" width="210" height="122" rx="13" fill="none" stroke="#ffd84a" stroke-width="4"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></rect>
+  <rect x="539" y="170" width="200" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="639.0" y="216" text-anchor="middle">Validate</text>
+  <text class="s" x="639.0" y="242" text-anchor="middle">flat departure</text>
+  <text class="s" x="639.0" y="261" text-anchor="middle">records</text>
+  <rect x="796" y="170" width="200" height="112" rx="12" fill="#ffd84a" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="896.0" y="216" text-anchor="middle">PostgreSQL</text>
+  <text class="s" x="896.0" y="242" text-anchor="middle">one transaction,</text>
+  <text class="s" x="896.0" y="261" text-anchor="middle">no duplicates</text>
+  <rect x="1053" y="170" width="200" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="1153.0" y="216" text-anchor="middle">SQL analysis</text>
+  <text class="s" x="1153.0" y="242" text-anchor="middle">quality, delays,</text>
+  <text class="s" x="1153.0" y="261" text-anchor="middle">run monitoring</text>
+  <line x1="95.0" y1="282" x2="95.0" y2="334" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="155.0" y1="336" x2="155.0" y2="284" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="163.0" y="314" text-anchor="start">retry</text>
+  <rect x="25" y="336" width="200" height="62" rx="12" fill="#fff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="125.0" y="362" text-anchor="middle">Retries</text>
+  <text class="s" x="125.0" y="383" text-anchor="middle">wait 2 s, then 4 s</text>
+</svg>

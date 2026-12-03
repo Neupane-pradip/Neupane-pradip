@@ -49,15 +49,11 @@ I'm currently targeting **data engineering internships, trainee positions, and j
 
 A retail data platform that takes raw CSV data through validated ingestion into PostgreSQL and then transforms it into an analytics-ready dbt warehouse.
 
-```mermaid
-flowchart LR
-    CSV["Retail CSV files"] --> PY["Python ingestion & validation"]
-    PY --> PG[("PostgreSQL")]
-    PG --> DBT["dbt transformations"]
-    DBT --> WH["Analytics models"]
-    CI["GitHub Actions"] --> PY
-    CI --> DBT
-```
+<p align="center">
+  <a href="https://github.com/Neupane-pradip/retail-data-platform">
+    <img src="assets/retail-architecture.svg" alt="Animated architecture of the Retail Data Platform: CSV files are validated, rejected rows are saved with the reason, valid rows load into PostgreSQL, dbt builds the warehouse, and a reconciled, tested sales report comes out; GitHub Actions runs it on every push" width="100%"/>
+  </a>
+</p>
 
 **What I implemented:**
 - Validation and rejection reporting for customers, products, orders, and order items
@@ -79,13 +75,11 @@ flowchart LR
 
 A real-world API pipeline that collects Tampere public transport departure data from Digitransit, stores raw snapshots, validates and transforms records, and loads observations into PostgreSQL.
 
-```mermaid
-flowchart LR
-    API["Digitransit GraphQL API"] --> RAW["Timestamped raw JSON"]
-    RAW --> VAL["Validation & transformation"]
-    VAL --> PG[("PostgreSQL")]
-    PG --> SQL["Quality & analysis SQL"]
-```
+<p align="center">
+  <a href="https://github.com/Neupane-pradip/tampere-transport-data-platform">
+    <img src="assets/tampere-architecture.svg" alt="Animated architecture of the Tampere Public Transport Data Platform: every 5 minutes departures are fetched from Digitransit with retries, saved as raw JSON, validated, loaded into PostgreSQL without duplicates and analysed with SQL, with each stage tracked" width="100%"/>
+  </a>
+</p>
 
 **What I implemented:**
 - GraphQL API ingestion for real-time and scheduled departure information
