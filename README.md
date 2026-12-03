@@ -12,6 +12,9 @@
   <a href="https://github.com/Neupane-pradip/retail-data-platform">🛒 Retail Data Platform</a> ·
   <a href="https://github.com/Neupane-pradip/tampere-transport-data-platform">🚌 Tampere Transport Platform</a> ·
   <a href="https://github.com/Neupane-pradip/weather-data-pipeline">🌦️ Weather Pipeline</a> ·
+  <a href="https://github.com/Neupane-pradip/fpl-analytics-elt">⚽ FPL Analytics</a> ·
+  <a href="https://github.com/Neupane-pradip/finland-mobility-intelligence">🚆 Finland Mobility</a> ·
+  <a href="https://www.linkedin.com/in/pradip-neupane-785bb4237/">💼 LinkedIn</a> ·
   <a href="mailto:neupanepradip32@gmail.com">✉️ Contact</a>
 </p>
 
@@ -21,6 +24,8 @@
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
   <img alt="dbt" src="https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white"/>
+  <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black"/>
+  <img alt="Snowflake" src="https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white"/>
   <img alt="Databricks: learning" src="https://img.shields.io/badge/Databricks-Learning-FF3621?style=flat-square&logo=databricks&logoColor=white"/>
   <img alt="Power BI: learning" src="https://img.shields.io/badge/Power_BI-Learning-F2C811?style=flat-square"/>
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/>
@@ -113,16 +118,50 @@ A multi-city weather pipeline that collects temperature data for Helsinki, Londo
 
 ➡️ [Explore the Weather Data Pipeline](https://github.com/Neupane-pradip/weather-data-pipeline)
 
+---
+
+### ⚽ FPL Analytics ELT
+
+**Python · DuckDB · SQL · GitHub Actions**
+
+An ELT pipeline that turns a Fantasy Premier League API snapshot into a DuckDB star schema for player and team analysis.
+
+**Highlights:**
+- API download with a request timeout and raw JSON storage
+- Player, team, and gameweek data loaded into DuckDB raw tables
+- SQL dimensions and a season-stat fact table
+- Data-quality assertions for keys, required values, references, prices, and minutes
+- Scheduled GitHub Actions workflow
+
+➡️ [Explore FPL Analytics ELT](https://github.com/Neupane-pradip/fpl-analytics-elt)
+
+---
+
+### 🚆 Finland Mobility Intelligence *(in progress)*
+
+**Python · GTFS · SQLite · unittest**
+
+A pipeline for Tampere's public transport timetable (GTFS) that versions every download and checks the feed thoroughly before it is loaded into a database.
+
+**Highlights so far:**
+- Snapshots stored under their SHA-256 fingerprint, with a JSON Lines retrieval log
+- Safe downloads: temporary files, ZIP check, size limit, and retries for temporary errors
+- Inspection of 2.1M+ stop times directly from the ZIP: IDs, references, calendars, and after-midnight times
+- JSON quality reports and unit/integration tests
+- Next step: loading the relational model described in the docs
+
+➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland-mobility-intelligence)
+
 ## 🧰 Skills demonstrated in my projects
 
 | Area | Technologies & practices |
 |---|---|
 | **Programming** | Python, SQL |
 | **Data Engineering** | ETL/ELT, API ingestion, validation, dimensional modeling, analytics transformations |
-| **Databases** | PostgreSQL, DuckDB |
+| **Databases** | PostgreSQL, DuckDB, SQLite, Snowflake |
 | **Transformation** | dbt Core, SQL models, staging, dimensions, fact tables |
 | **Infrastructure** | Docker, Docker Compose |
-| **APIs & Formats** | REST, GraphQL, JSON, CSV |
+| **APIs & Formats** | REST, GraphQL, JSON, CSV, GTFS |
 | **Reliability** | Transactions, retries, logging, duplicate protection, reconciliation, rollback |
 | **Data Quality** | Validation rules, rejection reports, dbt tests, SQL quality checks |
 | **Testing & CI** | unittest, integration testing, GitHub Actions |
@@ -148,7 +187,9 @@ I am developing Power BI skills alongside my SQL and data modelling work. My exi
 
 ## 🏅 Accreditation
 
-**Databricks Academy Accreditation — Databricks Fundamentals** · October 2026
+**Databricks Academy Accreditation — Databricks Fundamentals** · October 2026  
+**[Snowflake University Platform Skills Badge](https://achieve.snowflake.com/18f5eab3-c1d8-42c5-8c2b-92cdbd546dee)** · November 2026  
+**DataCamp — Data Engineer in Python** · September 2026
 
 ## 📚 Currently developing
 
@@ -174,7 +215,8 @@ Completed · Major: Software Development · Minor: Mathematics
 
 I'm interested in data engineering internships, trainee opportunities, junior roles, and collaboration on practical data projects.
 
-**Email:** [neupanepradip32@gmail.com](mailto:neupanepradip32@gmail.com)
+**Email:** [neupanepradip32@gmail.com](mailto:neupanepradip32@gmail.com)  
+**LinkedIn:** [pradip-neupane-785bb4237](https://www.linkedin.com/in/pradip-neupane-785bb4237/)
 
 ---
 
