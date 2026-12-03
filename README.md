@@ -103,6 +103,12 @@ A real-world API pipeline that collects Tampere public transport departure data 
 
 A multi-city weather pipeline that collects temperature data for Helsinki, London, and Berlin and turns it into historical records and an interactive dashboard.
 
+<p align="center">
+  <a href="https://github.com/Neupane-pradip/weather-data-pipeline">
+    <img src="assets/weather-architecture.svg" alt="Animated architecture of the Weather Data Pipeline: every 15 minutes the current temperature for Helsinki, London and Berlin is fetched from Open-Meteo with retries, validated, and stored in PostgreSQL without duplicates; a Streamlit dashboard reads the history" width="100%"/>
+  </a>
+</p>
+
 **Highlights:**
 - Scheduled 15-minute data collection
 - API retries and per-city failure handling

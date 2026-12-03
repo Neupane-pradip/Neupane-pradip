@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Weather Data Pipeline: every 15 minutes a batch fetches the current temperature for Helsinki, London and Berlin from the Open-Meteo API with retries, validates it, and stores it in PostgreSQL, skipping duplicates. A Streamlit dashboard reads the stored history.">
+  <title>Weather Data Pipeline</title>
+  <style>
+    text { font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif; fill: #101418; }
+    .t { font-weight: 800; font-size: 19px; }
+    .h { font-weight: 800; font-size: 17px; }
+    .s { font-size: 13.5px; fill: #3d4852; }
+    .l { font-size: 12px; font-weight: 700; fill: #47535e; }
+    .c { font-size: 13px; font-weight: 700; }
+    .bad { fill: #c62828; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101418"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+  </defs>
+  <rect width="1280" height="420" rx="16" fill="#f6f7f8"/>
+  <text class="t" x="25" y="34">Weather Data Pipeline</text>
+  <rect x="25" y="52" width="1230" height="64" rx="12" fill="#e8edf1"/>
+  <text class="h" x="45" y="90" text-anchor="start">Every 15 min · city by city</text>
+  <rect x="717" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="717" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="1;0;0" keyTimes="0;0.3333;1" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="792.0" y="89" text-anchor="middle">Helsinki</text>
+  <line x1="870" y1="84" x2="897" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="901" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="901" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.3333;0.6667;1" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="976.0" y="89" text-anchor="middle">London</text>
+  <line x1="1054" y1="84" x2="1081" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="1085" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
+  <rect x="1085" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;0.6667;1" dur="4.5s" calcMode="discrete" repeatCount="indefinite"/></rect>
+  <text class="c" x="1160.0" y="89" text-anchor="middle">Berlin</text>
+  <path id="flow" d="M110,226 H1170" fill="none"/>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="0.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="1.5s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="3.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <line x1="265" y1="226" x2="353" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="310.0" y="216" text-anchor="middle">fetch</text>
+  <line x1="595" y1="226" x2="683" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="640.0" y="216" text-anchor="middle">insert</text>
+  <line x1="925" y1="226" x2="1013" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="970.0" y="216" text-anchor="middle">read</text>
+  <rect x="25" y="170" width="240" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="145.0" y="216" text-anchor="middle">Open-Meteo API</text>
+  <text class="s" x="145.0" y="242" text-anchor="middle">current temperature</text>
+  <text class="s" x="145.0" y="261" text-anchor="middle">for each city</text>
+  <rect x="350" y="165" width="250" height="122" rx="13" fill="none" stroke="#ffd84a" stroke-width="4"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></rect>
+  <rect x="355" y="170" width="240" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="475.0" y="216" text-anchor="middle">Validate</text>
+  <text class="s" x="475.0" y="242" text-anchor="middle">temperature present,</text>
+  <text class="s" x="475.0" y="261" text-anchor="middle">time in UTC</text>
+  <rect x="685" y="170" width="240" height="112" rx="12" fill="#ffd84a" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="805.0" y="216" text-anchor="middle">PostgreSQL</text>
+  <text class="s" x="805.0" y="242" text-anchor="middle">history grows,</text>
+  <text class="s" x="805.0" y="261" text-anchor="middle">duplicates skipped</text>
+  <rect x="1015" y="170" width="240" height="112" rx="12" fill="#ffffff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="1135.0" y="216" text-anchor="middle">Streamlit dashboard</text>
+  <text class="s" x="1135.0" y="242" text-anchor="middle">latest values</text>
+  <text class="s" x="1135.0" y="261" text-anchor="middle">and trends</text>
+  <line x1="115.0" y1="282" x2="115.0" y2="334" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="175.0" y1="336" x2="175.0" y2="284" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="l" x="183.0" y="314" text-anchor="start">retry</text>
+  <rect x="25" y="336" width="240" height="62" rx="12" fill="#fff" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="145.0" y="362" text-anchor="middle">Retries</text>
+  <text class="s" x="145.0" y="383" text-anchor="middle">up to 2 more tries</text>
+</svg>
