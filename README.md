@@ -213,7 +213,7 @@ A Power BI project on 1 million+ real transactions from a UK online retailer, fo
 - Knowledge Badge — Build Data Pipelines with Apache Spark Declarative Pipelines · December 2026
 - Knowledge Badge — DevOps Essentials for Data Engineering · December 2026
 - Knowledge Badge — Deploy Workloads with Lakeflow Jobs · November 2026
-- Knowledge Badge — Data Ingestion with Lakeflow Connect
+- Knowledge Badge — Data Ingestion with Lakeflow Connect · November 2026
 
 **Snowflake** — [University Platform Skills Badge](https://achieve.snowflake.com/18f5eab3-c1d8-42c5-8c2b-92cdbd546dee) · November 2026  
 **DataCamp** — Data Engineer in Python · September 2026
