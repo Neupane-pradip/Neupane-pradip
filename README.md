@@ -146,20 +146,22 @@ A daily ELT pipeline that turns live Fantasy Premier League API data into a Duck
 
 ---
 
-### 🚆 Finland Mobility Intelligence *(in progress)*
+### 🚆 Finland Mobility Intelligence
 
-**Python · GTFS · SQLite · unittest**
+**Databricks · PySpark · Delta Lake · SQL · pytest · GitHub Actions**
 
-A pipeline for Tampere's public transport timetable (GTFS) that versions every download and checks the feed thoroughly before it is loaded into a database.
+A daily Databricks pipeline that turns Finnish railway API data into punctuality metrics for long-distance trains between Helsinki, Tampere, and Turku.
 
-**Highlights so far:**
-- Snapshots stored under their SHA-256 fingerprint, with a JSON Lines retrieval log
-- Safe downloads: temporary files, ZIP check, size limit, and retries for temporary errors
-- Inspection of 2.1M+ stop times directly from the ZIP: IDs, references, calendars, and after-midnight times
-- JSON quality reports and unit/integration tests
-- Next step: loading the relational model described in the docs
+**What I implemented:**
+- Bronze, Silver, and Gold Delta tables (medallion architecture), scheduled as a five-task Databricks Job every morning
+- A quality gate with 5 checks that stops the job before bad data reaches the Gold tables
+- Safe reruns with `MERGE` and `replaceWhere`, plus a backfill for earlier days
+- A Databricks AI/BI dashboard for punctuality by route and station
+- Transformation logic tested on local Spark, run by GitHub Actions on every push
 
-➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland-mobility-intelligence)
+**Result:** across 2,153 trains over 20 days, 84.4% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.0%.
+
+➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland--mobility--intelligence)
 
 ## 🧰 Skills demonstrated in my projects
 
