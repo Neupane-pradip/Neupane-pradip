@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Building reliable data pipelines and analytics warehouses with Python, SQL, PostgreSQL, dbt, and Docker, while developing my Databricks and Power BI skills.
+  Building reliable data pipelines and analytics warehouses with Python, SQL, PostgreSQL, dbt, Docker, and Databricks, and reporting on them in Power BI.
 </p>
 
 <p align="center">
@@ -14,6 +14,7 @@
   <a href="https://github.com/Neupane-pradip/weather-data-pipeline">🌦️ Weather Pipeline</a> ·
   <a href="https://github.com/Neupane-pradip/fpl-analytics-elt">⚽ FPL Analytics</a> ·
   <a href="https://github.com/Neupane-pradip/finland--mobility--intelligence">🚆 Finland Mobility</a> ·
+  <a href="https://github.com/Neupane-pradip/online-retail-sales-analytics">📊 Online Retail Analytics</a> ·
   <a href="https://www.linkedin.com/in/pradip-neupane-785bb4237/">💼 LinkedIn</a> ·
   <a href="mailto:neupanepradip32@gmail.com">✉️ Contact</a>
 </p>
@@ -26,8 +27,8 @@
   <img alt="dbt" src="https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white"/>
   <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black"/>
   <img alt="Snowflake" src="https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white"/>
-  <img alt="Databricks: learning" src="https://img.shields.io/badge/Databricks-Learning-FF3621?style=flat-square&logo=databricks&logoColor=white"/>
-  <img alt="Power BI: learning" src="https://img.shields.io/badge/Power_BI-Learning-F2C811?style=flat-square"/>
+  <img alt="Databricks" src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white"/>
+  <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square"/>
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/>
 </p>
 
@@ -163,38 +164,39 @@ A daily Databricks pipeline that turns Finnish railway API data into punctuality
 
 ➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland--mobility--intelligence)
 
+---
+
+### 📊 Online Retail Sales Analytics *(in progress)*
+
+**Power BI · DAX · Power Query · Python**
+
+A Power BI project on 1 million+ real transactions from a UK online retailer, focused on data quality and modelling.
+
+**Highlights so far:**
+- Star schema with a sales fact table and product, customer, and date dimensions
+- Data cleaning in Power Query, with every business rule documented
+- Cancellation rate corrected from 7.3% to 2.4% after cleaning
+- KPIs checked independently with a Python script
+- Overview and Products pages finished; Customers and Data Quality pages still to come
+
+➡️ [Explore Online Retail Sales Analytics](https://github.com/Neupane-pradip/online-retail-sales-analytics)
+
 ## 🧰 Skills demonstrated in my projects
 
 | Area | Technologies & practices |
 |---|---|
-| **Programming** | Python, SQL |
+| **Programming** | Python, SQL, PySpark, DAX |
 | **Data Engineering** | ETL/ELT, API ingestion, validation, dimensional modeling, analytics transformations |
-| **Databases** | PostgreSQL, DuckDB, SQLite, Snowflake |
+| **Databases** | PostgreSQL, DuckDB |
+| **Lakehouse** | Databricks, Delta Lake, medallion architecture, Databricks Jobs |
 | **Transformation** | dbt Core, SQL models, staging, dimensions, fact tables |
 | **Infrastructure** | Docker, Docker Compose |
-| **APIs & Formats** | REST, GraphQL, JSON, CSV, GTFS |
+| **APIs & Formats** | REST, GraphQL, JSON, CSV |
 | **Reliability** | Transactions, retries, logging, duplicate protection, idempotent append-only loads, reconciliation, rollback |
 | **Data Quality** | Validation rules, rejection reports, dbt tests, SQL quality checks |
 | **Testing & CI** | pytest, unittest, integration testing, GitHub Actions |
-| **Analytics** | Pandas, Streamlit |
+| **Analytics & BI** | Power BI, Power Query, Databricks AI/BI dashboards, Pandas, Streamlit |
 | **Development** | Git, GitHub, environment-based configuration |
-
-## 🧱 Databricks and Power BI learning
-
-### Databricks
-
-- Earned the **Databricks Academy Accreditation — Databricks Fundamentals** in October 2026.
-- Using **Databricks Free Edition** and working through **Get started with data engineering on Databricks — Academy edition**.
-- Learning to navigate Unity Catalog catalogs, schemas, tables, and volumes.
-- Working through SQL exercises on listing files in volumes and creating tables from CSV data with `CREATE TABLE AS SELECT`.
-- Studying Delta Lake table history and versioning: how versions, timestamps, users, and operations help explain changes to a table.
-- Building my understanding of how lakehouse storage and SQL transformations connect to the ingestion and validation patterns in my Python/PostgreSQL projects.
-
-### Power BI
-
-**Current learning focus:** data visualization and business reporting, connecting analytics-ready data to reports that answer clear business questions.
-
-I am developing Power BI skills alongside my SQL and data modelling work. My existing dashboard project uses **Streamlit**; Power BI is a developing skill in my portfolio.
 
 ## 🏅 Accreditation
 
@@ -210,7 +212,8 @@ I'm continuing to deepen my data engineering skills through progressively more r
 - Incremental and historical data loading at larger scale (started with daily snapshots in FPL Analytics ELT)
 - Cloud data engineering
 - Monitoring and data observability
-- Databricks, Delta Lake, Unity Catalog, and PySpark fundamentals
+- Deeper Databricks skills: Unity Catalog, Delta Lake, and PySpark
+- Snowflake
 - Power BI reporting and visualization
 - Microsoft Azure and Microsoft Fabric
 
