@@ -13,7 +13,7 @@
   <a href="https://github.com/Neupane-pradip/tampere-transport-data-platform">🚌 Tampere Transport Platform</a> ·
   <a href="https://github.com/Neupane-pradip/weather-data-pipeline">🌦️ Weather Pipeline</a> ·
   <a href="https://github.com/Neupane-pradip/fpl-analytics-elt">⚽ FPL Analytics</a> ·
-  <a href="https://github.com/Neupane-pradip/finland-mobility-intelligence">🚆 Finland Mobility</a> ·
+  <a href="https://github.com/Neupane-pradip/finland--mobility--intelligence">🚆 Finland Mobility</a> ·
   <a href="https://www.linkedin.com/in/pradip-neupane-785bb4237/">💼 LinkedIn</a> ·
   <a href="mailto:neupanepradip32@gmail.com">✉️ Contact</a>
 </p>
