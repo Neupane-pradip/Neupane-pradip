@@ -64,7 +64,7 @@ A daily Databricks pipeline that turns Finnish railway API data into punctuality
 - Silver, quality, and Gold logic in a tested Python package, run on local Spark by GitHub Actions on every push
 - A Databricks AI/BI dashboard for punctuality by route and station
 
-**Result:** across 2,596 trains over 24 days, 84.3% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.2%; Tampere had the most late departures.
+**Result:** across 2,596 trains over 24 days, 84.4% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.2%; Tampere had the most late departures.
 
 ➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland--mobility--intelligence)
 
