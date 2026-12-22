@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Neupane-pradip/finland--mobility--intelligence">🚆 Finland Mobility</a> ·
   <a href="https://github.com/Neupane-pradip/retail-data-platform">🛒 Retail Data Platform</a> ·
   <a href="https://github.com/Neupane-pradip/tampere-transport-data-platform">🚌 Tampere Transport Platform</a> ·
   <a href="https://github.com/Neupane-pradip/weather-data-pipeline">🌦️ Weather Pipeline</a> ·
   <a href="https://github.com/Neupane-pradip/fpl-analytics-elt">⚽ FPL Analytics</a> ·
-  <a href="https://github.com/Neupane-pradip/finland--mobility--intelligence">🚆 Finland Mobility</a> ·
   <a href="https://github.com/Neupane-pradip/online-retail-sales-analytics">📊 Online Retail Analytics</a> ·
   <a href="https://www.linkedin.com/in/pradip-neupane-785bb4237/">💼 LinkedIn</a> ·
   <a href="mailto:neupanepradip32@gmail.com">✉️ Contact</a>
@@ -43,6 +43,32 @@ My main focus is **data engineering**. I learn by building end-to-end projects: 
 I'm currently targeting **data engineering internships, trainee positions, and junior data engineer roles**.
 
 ## 🚀 Featured data engineering projects
+
+### 🚆 Finland Mobility Intelligence
+
+**Databricks · PySpark · Delta Lake · Unity Catalog · SQL · pytest · GitHub Actions**
+
+A daily Databricks pipeline that turns Finnish railway API data into punctuality metrics for long-distance trains between Helsinki, Tampere, and Turku.
+
+<p align="center">
+  <a href="https://github.com/Neupane-pradip/finland--mobility--intelligence">
+    <img src="assets/finland-architecture.png" alt="Architecture of Finland Mobility Intelligence: the Digitraffic API feeds five Databricks steps (raw, Bronze, Silver, quality gate, Gold) and an AI/BI dashboard; a failed quality check stops the run and emails; two jobs run at 06:00 and 07:00; train IC 45 on 15 December is followed through every step" width="100%"/>
+  </a>
+</p>
+
+**What I implemented:**
+- Bronze, Silver, and Gold Delta tables (medallion architecture), scheduled as a five-task Databricks Job every morning
+- A quality gate with 5 checks that stops the job before bad data reaches the Gold tables
+- Safe reruns with `MERGE` and `replaceWhere`, plus a backfill for earlier days
+- Late-arriving data found with Delta time travel and handled by a second job that reloads each day once its data is complete
+- Silver, quality, and Gold logic in a tested Python package, run on local Spark by GitHub Actions on every push
+- A Databricks AI/BI dashboard for punctuality by route and station
+
+**Result:** across 2,596 trains over 24 days, 84.3% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.2%; Tampere had the most late departures.
+
+➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland--mobility--intelligence)
+
+---
 
 ### 🛒 Retail Data Platform
 
@@ -144,25 +170,6 @@ A daily ELT pipeline that turns live Fantasy Premier League API data into a Duck
 - 13 pytest tests run in CI on every push, using a fake API response so they need no network
 
 ➡️ [Explore FPL Analytics ELT](https://github.com/Neupane-pradip/fpl-analytics-elt)
-
----
-
-### 🚆 Finland Mobility Intelligence
-
-**Databricks · PySpark · Delta Lake · SQL · pytest · GitHub Actions**
-
-A daily Databricks pipeline that turns Finnish railway API data into punctuality metrics for long-distance trains between Helsinki, Tampere, and Turku.
-
-**What I implemented:**
-- Bronze, Silver, and Gold Delta tables (medallion architecture), scheduled as a five-task Databricks Job every morning
-- A quality gate with 5 checks that stops the job before bad data reaches the Gold tables
-- Safe reruns with `MERGE` and `replaceWhere`, plus a backfill for earlier days
-- A Databricks AI/BI dashboard for punctuality by route and station
-- Transformation logic tested on local Spark, run by GitHub Actions on every push
-
-**Result:** across 2,153 trains over 20 days, 84.4% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.0%.
-
-➡️ [Explore Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland--mobility--intelligence)
 
 ---
 
