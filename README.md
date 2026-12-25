@@ -21,7 +21,6 @@
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
   <img alt="dbt" src="https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white"/>
   <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black"/>
-  <img alt="Snowflake" src="https://img.shields.io/badge/Snowflake-29B5E8?style=flat-square&logo=snowflake&logoColor=white"/>
   <img alt="Databricks" src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white"/>
   <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square"/>
   <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/>
@@ -29,14 +28,14 @@
 
 ## 🚀 Featured projects
 
-### 🚆 [Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland--mobility--intelligence)
+### 🚆 [Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland-mobility-intelligence)
 
 **Databricks · PySpark · Delta Lake · Unity Catalog · SQL · pytest · GitHub Actions**
 
 A daily Databricks pipeline that turns Finnish railway API data into punctuality metrics for long-distance trains between Helsinki, Tampere and Turku.
 
 <p align="center">
-  <a href="https://github.com/Neupane-pradip/finland--mobility--intelligence">
+  <a href="https://github.com/Neupane-pradip/finland-mobility-intelligence">
     <img src="assets/finland-architecture.png" alt="Architecture of Finland Mobility Intelligence: the Digitraffic API feeds five Databricks steps (raw, Bronze, Silver, quality gate, Gold) and an AI/BI dashboard; a failed quality check stops the run and emails; two jobs run at 06:00 and 07:00; train IC 45 on 15 December is followed through every step" width="100%"/>
   </a>
 </p>
@@ -91,7 +90,7 @@ Takes 100k real Olist orders from raw CSV through validated ingestion into Postg
 ## 🎓 Education
 
 **MSc in Data Science — Tampere University**  
-In progress · First semester completed · Expected graduation: December 2027
+First semester completed · On a study break, resuming in autumn 2027 · Expected graduation: summer 2028
 
 **BSc in Computing Science and Electrical Engineering**  
 Completed · Major: Software Development · Minor: Mathematics
