@@ -36,7 +36,7 @@ A daily Databricks pipeline that turns Finnish railway API data into punctuality
 
 <p align="center">
   <a href="https://github.com/Neupane-pradip/finland-mobility-intelligence">
-    <img src="assets/finland-architecture.png" alt="Architecture of Finland Mobility Intelligence: the Digitraffic API feeds five Databricks steps (raw, Bronze, Silver, quality gate, Gold) and an AI/BI dashboard; a failed quality check stops the run and emails; two jobs run at 06:00 and 07:00; train IC 45 on 15 December is followed through every step" width="100%"/>
+    <img src="assets/finland-architecture.png" alt="Architecture of Finland Mobility Intelligence: the Digitraffic API feeds five Databricks steps (raw, Bronze, Silver, quality gate, Gold), an AI/BI dashboard and a Genie Agent; a failed quality check stops the run and emails; two jobs run at 06:00 and 07:00; train IC 45 on 15 December is followed through every step" width="100%"/>
   </a>
 </p>
 
