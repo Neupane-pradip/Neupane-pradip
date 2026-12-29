@@ -45,7 +45,7 @@ A daily Databricks pipeline that turns Finnish railway API data into punctuality
 - Safe reruns, plus a second job that reloads each day once late-arriving data is complete
 - Transformation logic in a tested Python package, run on local Spark in CI
 
-**Result:** across 2,596 trains over 24 days, 84.4% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.2%.
+**Result:** across 3,276 trains over 31 days, 86.1% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.0%.
 
 ### 🛒 [Retail Data Platform](https://github.com/Neupane-pradip/retail-data-platform)
 
