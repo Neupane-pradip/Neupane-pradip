@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Retail Data Platform: CSV files are validated in Python, invalid rows go to a rejection report, valid rows load into PostgreSQL, dbt builds a warehouse, and a tested sales report comes out. GitHub Actions runs tests, load and replay, reconciliation and dbt build on every push.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Retail Data Platform: CSV files are validated in Python, invalid rows are saved with a reason to a JSON file and a database table, valid rows load into PostgreSQL, and dbt builds a warehouse with a tested sales report and a rejection report. GitHub Actions runs Python tests, load and replay, reconciliation and dbt build on every pull request.">
   <title>Retail Data Platform</title>
   <style>
     text { font-family: Manrope, "Segoe UI", Helvetica, Arial, sans-serif; fill: #101418; }
@@ -16,10 +16,10 @@
   <rect width="1280" height="420" rx="16" fill="#f6f7f8"/>
   <text class="t" x="25" y="34">Retail Data Platform</text>
   <rect x="25" y="52" width="1230" height="64" rx="12" fill="#e8edf1"/>
-  <text class="h" x="45" y="90" text-anchor="start">GitHub Actions · every push</text>
+  <text class="h" x="45" y="90" text-anchor="start">GitHub Actions · every pull request</text>
   <rect x="533" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
   <rect x="533" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="1;0;0" keyTimes="0;0.25;1" dur="6s" calcMode="discrete" repeatCount="indefinite"/></rect>
-  <text class="c" x="608.0" y="89" text-anchor="middle">unit tests</text>
+  <text class="c" x="608.0" y="89" text-anchor="middle">Python tests</text>
   <line x1="686" y1="84" x2="713" y2="84" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
   <rect x="717" y="66" width="150" height="36" rx="8" fill="#fff" stroke="#101418" stroke-width="1.2"/>
   <rect x="717" y="66" width="150" height="36" rx="8" fill="#ffd84a" stroke="#101418" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.5;1" dur="6s" calcMode="discrete" repeatCount="indefinite"/></rect>
@@ -34,8 +34,8 @@
   <text class="c" x="1160.0" y="89" text-anchor="middle">dbt build + test</text>
   <path id="flow" d="M110,226 H1170" fill="none"/>
   <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="0.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
-  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="1.5s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
-  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="3.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
+  <circle r="5" fill="#ffd84a" stroke="#101418" stroke-width="1.5"><animateMotion dur="4.5s" begin="-3.0s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>
   <line x1="225" y1="226" x2="280" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
   <text class="l" x="253.5" y="216" text-anchor="middle">read</text>
   <line x1="482" y1="226" x2="537" y2="226" stroke="#101418" stroke-width="1.5" marker-end="url(#a)"/>
@@ -68,5 +68,10 @@
   <text class="l bad" x="390.0" y="314" text-anchor="start">invalid</text>
   <rect x="282" y="336" width="200" height="62" rx="12" fill="#fff" stroke="#c62828" stroke-width="1.6"/>
   <text class="h bad" x="382.0" y="362" text-anchor="middle">Rejected rows</text>
-  <text class="s" x="382.0" y="383" text-anchor="middle">saved with the reason</text>
+  <text class="s" x="382.0" y="383" text-anchor="middle">JSON file + database table</text>
+  <line x1="482" y1="367" x2="1051" y2="367" stroke="#c62828" stroke-width="1.5" marker-end="url(#r)"/>
+  <text class="l bad" x="766.5" y="357" text-anchor="middle">rejections table, counted with dbt</text>
+  <rect x="1053" y="336" width="200" height="62" rx="12" fill="#ffd84a" stroke="#101418" stroke-width="1.6"/>
+  <text class="h" x="1153.0" y="362" text-anchor="middle">Rejection report</text>
+  <text class="s" x="1153.0" y="383" text-anchor="middle">bad rows per reason</text>
 </svg>
