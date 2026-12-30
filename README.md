@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  I build tested data pipelines and analytics warehouses with Python, SQL, Databricks, PostgreSQL and dbt.<br/>
+  I turn messy real-world data into numbers people can trust.<br/>
   Looking for a <strong>data engineering internship, trainee position or junior role</strong>.
 </p>
 
@@ -14,63 +14,50 @@
   <a href="mailto:neupanepradip32@gmail.com">✉️ neupanepradip32@gmail.com</a>
 </p>
 
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-  <img alt="SQL" src="https://img.shields.io/badge/SQL-336791?style=flat-square"/>
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
-  <img alt="dbt" src="https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white"/>
-  <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black"/>
-  <img alt="Databricks" src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white"/>
-  <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square"/>
-  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white"/>
-</p>
+## At a glance
 
-## 🚀 Featured projects
+| 🚆 3,276 trains | 🛒 99,441 orders | 📊 7.3% → 2.4% |
+|:---:|:---:|:---:|
+| tracked over 31 days, updated every morning | checked one by one, with a saved reason for each of the 1,352 rejected | cancellation rate before and after I cleaned 1 million+ sales rows |
 
-### 🚆 [Finland Mobility Intelligence](https://github.com/Neupane-pradip/finland-mobility-intelligence)
+## 🚆 [Are Finnish trains on time?](https://github.com/Neupane-pradip/finland-mobility-intelligence)
 
-**Databricks · PySpark · Delta Lake · Unity Catalog · SQL · pytest · GitHub Actions**
+<a href="https://github.com/Neupane-pradip/finland-mobility-intelligence"><img src="assets/trains-dashboard.png" alt="My train dashboard: 3,276 trains, 86.1% on time, average delay 2.5 minutes, with late departures by station and on-time share by route" width="100%"/></a>
 
-A daily Databricks pipeline that turns Finnish railway API data into punctuality metrics for long-distance trains between Helsinki, Tampere and Turku.
+*My dashboard for long-distance trains between Helsinki, Tampere and Turku, 28 Nov to 28 Dec 2026.*
 
-<p align="center">
-  <a href="https://github.com/Neupane-pradip/finland-mobility-intelligence">
-    <img src="assets/finland-architecture.png" alt="Are Finnish trains on time? A daily Databricks pipeline for Helsinki, Tampere and Turku: train API, Bronze, Silver, 5 checks that stop the run if one fails, Gold, then a dashboard and a Genie Agent. It runs every morning at 06:00. 3,276 trains from 28 Nov to 28 Dec 2026, 86.1% less than 5 minutes late." width="100%"/>
-  </a>
-</p>
+- **86.1% arrived on time** (less than 5 minutes late).
+- **Best route:** Helsinki to Turku, 97.0% on time. **Worst:** Helsinki to Tampere, 78.7%.
+- **Bad data stops the update.** If one of 5 checks fails, the results stay as they were and I get an email.
 
-- Bronze, Silver and Gold Delta tables, built every morning by a scheduled Databricks Job
-- A quality gate with 5 checks that stops bad data before it reaches Gold
-- Safe reruns, plus a second job that reloads each day once late-arriving data is complete
-- Transformation logic in a tested Python package, run on local Spark in CI
+## 🛒 [Can you trust this sales report?](https://github.com/Neupane-pradip/retail-data-platform)
 
-**Result:** across 3,276 trains over 31 days, 86.1% arrived on time (under 5 minutes late). Helsinki–Turku was the most punctual route at 97.0%.
+<a href="https://github.com/Neupane-pradip/retail-data-platform"><img src="assets/retail-results.png" alt="98.6% of 99,441 real orders passed every check. 1,352 were rejected: 775 have no items, 576 have a payment that does not match the items, and 1 has no payment. Accepted orders per month peak at 7,380 in November 2017" width="100%"/></a>
 
-### 🛒 [Retail Data Platform](https://github.com/Neupane-pradip/retail-data-platform)
+*Results from my database, using real orders from a Brazilian online marketplace.*
 
-**Python · PostgreSQL · dbt · Docker Compose · GitHub Actions**
+- **576 orders had a payment that did not match their items.** They were kept out of the sales total.
+- **A strict rule can remove good data.** Rejecting products without a category also lost 1,442 orders, so I changed the rule and kept them.
+- **Only 3.0% of customers bought more than once.**
 
-Takes 100k real Olist orders from raw CSV through validated ingestion into PostgreSQL and an analytics-ready dbt warehouse.
+## 📊 [What is the real cancellation rate?](https://github.com/Neupane-pradip/online-retail-sales-analytics)
 
-<p align="center">
-  <a href="https://github.com/Neupane-pradip/retail-data-platform">
-    <img src="assets/retail-architecture.svg" alt="Animated architecture of the Retail Data Platform: CSV files are validated, rejected rows are saved with the reason, valid rows load into PostgreSQL, dbt builds the warehouse, and a reconciled, tested sales report comes out; GitHub Actions runs it on every push" width="100%"/>
-  </a>
-</p>
+<a href="https://github.com/Neupane-pradip/online-retail-sales-analytics"><img src="assets/sales-dashboard.png" alt="My sales report: 19.40 million pounds revenue, 39.51 thousand orders, average order 490.89 pounds, 2.4% cancellations, with monthly revenue, top countries and weekdays" width="100%"/></a>
 
-- Validation that saves every rejected row with its reason
-- Transactional, replay-safe loads; older source records cannot overwrite newer ones
-- dbt staging, dimension, fact and reporting models with 66 tests
-- CI that runs the whole pipeline, including reconciliation of order totals
+*My report on two years of sales from a UK online gift shop.*
 
-### More projects
+- **The raw data said 7.3%. The real rate is 2.4%.** Fees, duplicates and two mistaken orders had made it look three times higher.
+- **September to December brings 45% of yearly revenue.**
+- **Checked twice:** I calculated the key numbers again separately, and they matched.
 
-| Project | What it does | Stack |
-|---|---|---|
-| 🚌 [Tampere Transport Data Platform](https://github.com/Neupane-pradip/tampere-transport-data-platform) | Collects Tampere departures from a GraphQL API, with raw snapshots, retries, run tracking and duplicate protection | Python, GraphQL, PostgreSQL |
-| ⚽ [FPL Analytics ELT](https://github.com/Neupane-pradip/fpl-analytics-elt) | Daily pipeline from the Fantasy Premier League API to a star schema, with a quality gate and append-only price history | Python, DuckDB, SQL, GitHub Actions |
-| 📊 [Online Retail Sales Analytics](https://github.com/Neupane-pradip/online-retail-sales-analytics) *(in progress)* | Report on 1 million+ transactions; cleaning corrected the cancellation rate from 7.3% to 2.4% | Power BI, DAX, Power Query |
+## More projects
+
+| Project | What it does |
+|---|---|
+| 🚌 [Tampere public transport](https://github.com/Neupane-pradip/tampere-transport-data-platform) | Collects departures from Tampere stops without saving the same one twice |
+| ⚽ [Fantasy Premier League](https://github.com/Neupane-pradip/fpl-analytics-elt) | Saves every player's price each day, to show how prices change over time |
+
+**Skills used:** Python, SQL, PostgreSQL, dbt, Databricks, PySpark, Power BI, Docker, GitHub Actions
 
 ## 🏅 Accreditation
 
