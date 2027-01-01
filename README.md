@@ -16,7 +16,7 @@
 
 ### 🚆 [A train data pipeline that runs itself every morning](https://github.com/Neupane-pradip/finland-mobility-intelligence)
 
-<a href="https://github.com/Neupane-pradip/finland-mobility-intelligence"><img src="assets/finland-architecture.png" alt="Daily pipeline: train API, raw trains, one row per stop, 5 checks that stop the run if one fails, delays and on-time share, then a dashboard. Runs at 06:00. 3,276 trains from 28 Nov to 28 Dec 2026, 86.1% less than 5 minutes late" width="100%"/></a>
+<p align="center"><a href="https://github.com/Neupane-pradip/finland-mobility-intelligence"><img src="assets/finland-architecture.png" alt="Data pipeline drawn as a train line inside a Databricks box. A 06:00 daily run and a 07:00 lookback both go through Fetch, Bronze, Silver, a quality gate and Gold, then to a dashboard and a Genie Agent. If a check fails, the run stops and sends an email. Result: 86.1% of long-distance trains between Helsinki, Tampere and Turku arrived under 5 minutes late, 28 Nov to 28 Dec 2026" width="600"/></a></p>
 
 - **Bad data stops the run.** If one of 5 checks fails, the results are not updated and I get an email.
 - **Late data is not lost.** A second job loads each day again the next morning.
